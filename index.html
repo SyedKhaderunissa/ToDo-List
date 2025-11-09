@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive To‑Do List</title>
+  <meta name="description" content="A simple responsive to-do list built with HTML, CSS and vanilla JavaScript. Stores tasks in localStorage." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="card" role="application" aria-label="To-do list application">
+      <header>
+        <div class="logo" aria-hidden>TD</div>
+        <div>
+          <h1>Simple Responsive To‑Do</h1>
+          <p class="lead">Add, edit, complete and persist tasks in your browser.</p>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Add new task">
+        <input id="newTaskInput" class="newtask" type="text" placeholder="What do you want to get done?" aria-label="New task text" />
+        <button id="addBtn" class="add" aria-label="Add task">Add</button>
+      </section>
+
+      <section id="listWrap">
+        <ul id="tasks" class="tasks" aria-live="polite"></ul>
+      </section>
+
+      <div class="footer">
+        <div class="small" id="count">0 tasks</div>
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="active">Active</button>
+          <button class="filter" data-filter="completed">Completed</button>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <button id="clearCompleted" class="btn" title="Remove completed tasks">Clear completed</button>
+          <button id="clearAll" class="btn" title="Remove all tasks">Clear all</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

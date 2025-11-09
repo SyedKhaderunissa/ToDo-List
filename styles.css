@@ -1,0 +1,63 @@
+/* Reset & base */
+:root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --muted: #94a3b8;
+    --accent: #7c3aed;
+    --success: #16a34a;
+    --danger: #ef4444;
+    --glass: rgba(255,255,255,0.03);
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#031024 0%, #07122a 100%);color:#e6eef8}
+.app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.card{
+    width:100%;max-width:780px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:1.25rem;box-shadow:0 6px 30px rgba(2,6,23,0.7);
+}
+
+header{display:flex;align-items:center;gap:0.75rem}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:700}
+h1{font-size:1.25rem;margin:0}
+p.lead{margin:0;color:var(--muted);font-size:0.95rem}
+
+/* Input area */
+.controls{display:grid;grid-template-columns:1fr auto;gap:0.5rem;margin-top:1rem}
+input.newtask{padding:0.9rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none}
+button.add{padding:0.8rem 1rem;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#4f46e5);color:white;font-weight:600;cursor:pointer}
+button.add:active{transform:translateY(1px)}
+
+/* Tasks list */
+ul.tasks{list-style:none;padding:0;margin:1rem 0 0 0;display:flex;flex-direction:column;gap:0.5rem}
+.task{
+    display:flex;align-items:center;gap:0.75rem;padding:0.75rem;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);
+}
+.task .left{display:flex;align-items:center;gap:0.75rem;flex:1}
+.task label{display:flex;align-items:center;gap:0.5rem;cursor:pointer;user-select:none}
+.task input[type="checkbox"]{width:18px;height:18px}
+.task .text{font-size:0.98rem}
+.task.done .text{text-decoration:line-through;color:rgba(255,255,255,0.6)}
+
+.actions{display:flex;gap:0.4rem}
+.btn{background:transparent;border:0;padding:0.45rem 0.6rem;border-radius:8px;cursor:pointer;color:var(--muted)}
+.btn:hover{color:var(--accent);background:rgba(255,255,255,0.02)}
+
+.small{font-size:0.85rem;color:var(--muted)}
+
+/* Footer controls */
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;gap:1rem;flex-wrap:wrap}
+.filters{display:flex;gap:0.5rem}
+.filter{padding:0.4rem 0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+.filter.active{background:rgba(124,58,237,0.12);border-color:rgba(124,58,237,0.25);color:var(--accent)}
+
+/* Empty state */
+.empty{padding:1.25rem;border-radius:10px;text-align:center;color:var(--muted);background:rgba(255,255,255,0.01);}
+
+/* Responsive */
+@media (max-width:520px){
+    .card{padding:1rem}
+    header{gap:0.5rem}
+    h1{font-size:1.05rem}
+    .controls{grid-template-columns:1fr auto}
+    .logo{width:40px;height:40px}
+}
